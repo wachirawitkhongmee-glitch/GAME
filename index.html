@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Fitness Runner | Gesture Control</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- MediaPipe Pose CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Header Stats -->
+        <header class="game-header">
+            <div class="stat-box">
+                <span class="label">TIME</span>
+                <span id="time-val" class="value">00:00</span>
+            </div>
+            <div class="stat-box main-score">
+                <span class="label">SCORE</span>
+                <span id="score-val" class="value">0</span>
+            </div>
+            <div class="stat-box highlight">
+                <span class="label">ARM REPS</span>
+                <span id="reps-val" class="value">0/10</span>
+            </div>
+        </header>
+
+        <main class="split-view">
+            <!-- Left: Camera & AI Skeleton -->
+            <section class="camera-container view-panel">
+                <video id="input-video" playsinline style="display:none;"></video>
+                <canvas id="output-canvas"></canvas>
+                <div class="overlay-msg" id="pose-msg">Initializing AI...</div>
+            </section>
+
+            <!-- Right: Game Canvas -->
+            <section class="game-container view-panel">
+                <canvas id="game-canvas"></canvas>
+
+                <!-- Game Over Overlay -->
+                <div id="game-over" class="overlay hidden">
+                    <div class="overlay-content">
+                        <h1>GAME OVER</h1>
+                        <p>You survived for <span id="final-time">0</span>s</p>
+                        <p class="final-score">Final Score: <span id="final-score">0</span></p>
+                        <button id="restart-btn">Try Again</button>
+                    </div>
+                </div>
+
+                <!-- Start Message -->
+                <div id="start-overlay" class="overlay">
+                    <div class="overlay-content">
+                        <div class="hero-text">RAISE YOUR ARMS!</div>
+                        <p>Lift both wrists above your shoulders to fly</p>
+                        <button id="start-btn">Start Workout</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="game-footer">
+            <p>Control: Raise 1 arm to jump, both to fly. Avoid red obstacles!</p>
+        </footer>
+    </div>
+
+    <!-- Sound Effects -->
+    <audio id="jump-sound" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"
+        preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
